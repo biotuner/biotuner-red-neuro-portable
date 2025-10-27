@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="semilla-consciente" content="frecuencia+emocion=sanacion+neurodiversidad">
+    <title>Biotuner Consciente v2.2 - Neurodiverso 🌈</title>
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #7c3aed;
+            /* Paleta: Azules, Dorados, Púrpuras de frecuencia alta */
+            --background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 40%, #7e22ce 100%);
+            --panel-bg: rgba(255, 255, 255, 0.15);
+            --text-color: #fff;
+            --coherence-color: #f59e0b; /* Dorado para la coherencia */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 15px;
+            min-height: 100vh;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+        
+        .panel {
+            background: var(--panel-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(124,58,237,0.95));
+            border-radius: 20px;
+            padding: 30px 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .estados-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .estado-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 15px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .estado-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .estado-btn.selected {
+            background: rgba(255,255,255,0.4);
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        
+        .estado-emoji {
+            font-size: 28px;
+        }
+        
+        .modal-btn {
+            background: rgba(255,255,255,0.3);
+            border: 2px solid #fff;
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin: 5px;
+        }
+        
+        .modal-btn:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.4);
+        }
+        
+        .modal-btn.secondary {
+            background: rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        /* Recomendación inteligente */
+        .recomendacion {
+            background: rgba(16,185,129,0.3);
+            border: 2px solid rgba(16,185,129,0.6);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            text-align: center;
+            display: none;
+            color: var(--coherence-color); /* Usar color dorado */
+        }
+        
+        .recomendacion.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .recomendacion-emoji {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        /* Controles principales */
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .control-btn:active {
+            transform: scale(0.9);
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .nido-solar-lunar {
+            width: 110px;
+            height: 110px;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .mitad-sol, .mitad-luna {
+            /* Estilo más orgánico */
+            background: rgba(255,255,255,0.1);
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mitad-sol {
+            top: 0;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+        }
+
+        .mitad-luna {
+            bottom: 0;
+            background: linear-gradient(135deg, var(--secondary), #6d28d9);
+        }
+        
+        .mitad-sol:active, .mitad-luna:active {
+            transform: scale(0.95);
+        }
+        
+        .control-text {
+            font-weight: bold;
+            font-size: 13px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            line-height: 1.3;
+        }
+        
+        /* Sliders */
+        .sliders-container {
+            margin-bottom: 20px;
+        }
+        
+        .slider-group {
+            margin-bottom: 12px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            border: 2px solid var(--coherence-color); /* Tono dorado */
+        }
+        
+        /* Huevitos de frecuencias */
+        .huevitos-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .huevito {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 9px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255,255,255,0.5);
+            position: relative;
+        }
+        
+        .huevito:active {
+            transform: scale(0.9);
+        }
+        
+        .huevito.active {
+            border-color: var(--coherence-color);
+            box-shadow: 0 0 0 3px var(--coherence-color), 0 6px 20px rgba(0,0,0,0.4);
+            transform: scale(1.1);
+        }
+        
+        .huevito.recomendado::after {
+            content: '✨';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 16px;
+            animation: sparkle 1s ease infinite;
+        }
+
+        /* Tooltip de frecuencia humorística */
+        .huevito .tooltip-text {
+            visibility: hidden;
+            width: 150px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 110%; 
+            left: 50%;
+            margin-left: -75px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+
+        .huevito:hover .tooltip-text, .huevito.active .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+        
+        .huevito-emoji {
+            font-size: 13px;
+            margin-bottom: 1px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+        
+        .huevito-freq {
+            font-size: 8px;
+            margin-bottom: 1px;
+            font-weight: bold;
+        }
+        
+        .huevito-state {
+            font-size: 6px;
+            opacity: 0.9;
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        /* Botón de carga único */
+        .cargar-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.4), rgba(37, 99, 235, 0.3));
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            border: 2px solid rgba(59,130,246,0.6);
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .cargar-btn:active {
+            transform: scale(0.98);
+            background: linear-gradient(135deg, rgba(59,130,246,0.5), rgba(37, 99, 235, 0.4));
+        }
+        
+        /* Lista de canciones */
+        .playlist {
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        
+        .playlist ul {
+            list-style: none;
+        }
+        
+        .playlist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(245,245,220,0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12px;
+            border: 1px solid rgba(245,245,220,0.3);
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        
+        .playlist li:active {
+            transform: scale(0.98);
+            background: rgba(245,245,220,0.3);
+        }
+        
+        .playlist li.active {
+            background: rgba(59,130,246,0.4);
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(59,130,246,0.4);
+        }
+        
+        /* Estado */
+        .status {
+            font-size: 12px;
+            color: #fef3c7;
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(0,0,0,0.25);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        /* Historial consciente */
+        .historial-container {
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .historial-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .historial-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .historial-item-details {
+            opacity: 0.8;
+            font-size: 10px;
+        }
+        
+        /* Botón de estado consciente */
+        .estado-consciente-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.4), rgba(5,150,105,0.3));
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            border: 2px solid rgba(16,185,129,0.6);
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .estado-consciente-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Esconder input y scrollbars (para limpieza visual) */
+        #fileInput { display: none; }
+        .playlist::-webkit-scrollbar, .historial-container::-webkit-scrollbar { width: 5px; }
+        .playlist::-webkit-scrollbar-track, .historial-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 3px; }
+        .playlist::-webkit-scrollbar-thumb, .historial-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Biotuner Consciente v2.2 - Neurodiverso 🌈</h1>
+            <div class="subtitle">Frecuencia + Emoción = Sanación Orgánica</div>
+        </header>
+        
+        <main>
+            <div class="modal-overlay" id="estadoModal">
+                <div class="modal-content">
+                    <div class="modal-title" id="modalTitle">¿Cómo te sientes ahora?</div>
+                    <div class="estados-grid">
+                        <div class="estado-btn" data-estado="tranquilo">
+                            <div class="estado-emoji">😌</div>
+                            <div>Tranquilo</div>
+                        </div>
+                        <div class="estado-btn" data-estado="ansioso">
+                            <div class="estado-emoji">😰</div>
+                            <div>Ansioso</div>
+                        </div>
+                        <div class="estado-btn" data-estado="cansado">
+                            <div class="estado-emoji">😴</div>
+                            <div>Cansado</div>
+                        </div>
+                        <div class="estado-btn" data-estado="feliz">
+                            <div class="estado-emoji">😊</div>
+                            <div>Feliz</div>
+                        </div>
+                        <div class="estado-btn" data-estado="pensativo">
+                            <div class="estado-emoji">🤔</div>
+                            <div>Pensativo</div>
+                        </div>
+                        <div class="estado-btn" data-estado="energico">
+                            <div class="estado-emoji">⚡</div>
+                            <div>Enérgico</div>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="modal-btn" id="confirmarEstado">Continuar</button>
+                        <button class="modal-btn secondary" id="saltarEstado">Saltar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="estado-consciente-btn" id="cambiarEstadoBtn">
+                    <span>🧠</span>
+                    <span id="estadoActualText">Registra tu ecosistema emocional</span>
+                </div>
+                
+                <div class="recomendacion" id="recomendacion">
+                    <div class="recomendacion-emoji">💡</div>
+                    <div id="recomendacionText"></div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="player-controls">
+                    <div class="control-btn" id="prevBtn" title="Canción anterior">⏪</div>
+                    <div class="nido-solar-lunar">
+                        <div class="mitad-sol" id="playPauseBtn">
+                            <div class="control-text">SOL<br>▶️</div>
+                        </div>
+                        <div class="mitad-luna" id="stopBtn">
+                            <div class="control-text">LUNA<br>⏹️</div>
+                        </div>
+                    </div>
+                    <div class="control-btn" id="nextBtn" title="Siguiente canción">⏩</div>
+                </div>
+                
+                <div class="sliders-container">
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Progreso</span>
+                            <span id="timeDisplay">0:00 / 0:00</span>
+                        </div>
+                        <input type="range" id="progressSlider" min="0" max="100" value="0" class="slider">
+                    </div>
+                    
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Volumen</span>
+                            <span id="volumeDisplay">75%</span>
+                        </div>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="75" class="slider">
+                    </div>
+                </div>
+                
+                <div class="huevitos-container" id="huevitosContainer">
+                    </div>
+                
+                <div id="status" class="status">🌈 Tu ecosistema cognitivo está listo para resonar</div>
+            </div>
+            
+            <div class="panel">
+                <div class="cargar-btn" id="loadBtn">Selecciona tus melodías de coherencia...</div>
+                
+                <div class="playlist">
+                    <ul id="playlist">
+                        <li style="opacity:0.7;text-align:center;font-style:italic;">
+                            Las melodías aparecerán aquí.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h3 style="font-size: 14px; margin-bottom: 12px; text-align: center;">📊 Bitácora de Coherencia Orgánica</h3>
+                <div class="historial-container" id="historialContainer">
+                    <div style="text-align: center; opacity: 0.7; font-size: 12px; padding: 20px;">
+                        Las sesiones aparecerán aquí
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <input type="file" id="fileInput" accept="audio/*" multiple>
+
+    <script>
+        // =============================================
+        // VARIABLES GLOBALES Y DATOS INYECTADOS (C1 y C2)
+        // =============================================
+        let audioCtx = null;
+        let masterGain = null;
+        let sourceNode = null;
+        let playlistData = [];
+        let currentIndex = -1;
+        let isPlaying = false;
+        let isPaused = false;
+        let startTime = 0;
+        let pausedAt = 0;
+        let volume = 0.75;
+        let currentFrequency = 432;
+        let progressInterval = null;
+        
+        // Estado consciente
+        let estadoActual = null;
+        let estadoInicial = null;
+        let frecuenciaUsada = null;
+        let tiempoInicio = null;
+        let historial = [];
+        let modalContext = 'inicial';
+
+        // CAMBIO 1: FRECUENCIAS SOLFEGGIO + HUMOR (Nueva data)
+        const frecuenciasSolfeggio = [
+            { hz: 432, original: 174, emoji: "🩹", nombre: "Reducción del dolor", desc: "Para cuando todo duele... hasta el alma 🩹" , color: 'linear-gradient(135deg,#93c5fd,#3b82f6)' },
+            { hz: 436, original: 285, emoji: "🔋", nombre: "Regeneración tisular", desc: "Recarga tus células (y tu esperanza) 🔋", color: 'linear-gradient(135deg,#86efac,#16a34a)' },
+            { hz: 440, original: 396, emoji: "☮️", nombre: "Liberación de miedos", desc: "Adiós fantasmas... hola paz mental 👻➡️☮️", color: 'linear-gradient(135deg,#fde047,#eab308)' },
+            { hz: 444, original: 417, emoji: "🎢", nombre: "Facilitar el cambio", desc: "Transformación en curso... abróchate 🎢", color: 'linear-gradient(135deg,#f97316,#dc2626)' },
+            { hz: 448, original: 528, emoji: "🧬", nombre: "Reparación ADN", desc: "Tu código fuente necesita update 🧬✨", color: 'linear-gradient(135deg,#c084fc,#7c3aed)' },
+            { hz: 452, original: 639, emoji: "🤝", nombre: "Conexiones", desc: "Amor, paz y... ¿por qué no? 🤝💫", color: 'linear-gradient(135deg,#fda4af,#e11d48)' },
+            { hz: 456, original: 741, emoji: "🗣️", nombre: "Expresión", desc: "Para cuando las palabras salen solas 🗣️🌅", color: 'linear-gradient(135deg,#67e8f9,#0e7490)' }
+        ];
+
+        // Mapeo de estados a frecuencias recomendadas (manteniendo lógica)
+        const recomendaciones = {
+            'tranquilo': { freq: 440, text: 'Para mantener tu paz, te recomiendo 440Hz (Liberación de miedos)' },
+            'ansioso': { freq: 436, text: 'Para calmar la ansiedad, prueba 436Hz (Regeneración tisular)' },
+            'cansado': { freq: 432, text: 'Para descansar mejor, 432Hz (Reducción del dolor) es ideal' },
+            'feliz': { freq: 456, text: '¡Potencia tu alegría con 456Hz (Expresión)!' },
+            'pensativo': { freq: 444, text: 'Para claridad mental, 444Hz (Facilitar el cambio) te ayudará' },
+            'energico': { freq: 452, text: 'Canaliza tu energía con 452Hz (Conexiones)' }
+        };
+
+        // CAMBIO 2: MENSAJES NEURODIVERSOS EN TIEMPO REAL (C2)
+        const estadosNeurodiversos = {
+            playing: ["🌞 Tu cerebro está bailando al ritmo Solfeggio", "💃 Neuronas en sintonía con la coherencia", "🎶 Ecosistema interno en pleno flujo."],
+            paused: ["🌙 Pausa neurodivergente - las neuronas descansan", "⏸️ Momento fractal para recalibrar.", "🧘 Tu mente hace un 'soft reset'."],
+            stopped: ["🪷 Reproducción detenida (tu mente agradece)", "🛑 Silencio. Escuchando el ruido blanco interior.", "✨ Reiniciando la capacidad de resonar."],
+            loading: ["🌀 Cargando frecuencia de transformación...", "⏳ Decodificando la melodía del alma...", "📡 Estableciendo conexión con el subconsciente."],
+            ready: ["🌈 Tu ecosistema cognitivo está listo para resonar", "🟢 Listo para la aventura sonora.", "🔓 El Universo te espera, ¿qué frecuencia eliges?"],
+            error: ["❌ ¡Error de conexión! El sistema se disculpa.", "💥 Algo se salió de fase. Revisar consola."],
+            session_start: "🚀 Sesión Consciente Iniciada. ¡A resonar!",
+            session_end: "✅ Sesión registrada. Volvemos al punto cero."
+        };
+        
+        function getRandomStatus(type) {
+            const list = estadosNeurodiversos[type] || estadosNeurodiversos.ready;
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+
+        // =============================================
+        // ELEMENTOS DEL DOM
+        // =============================================
+        const fileInput = document.getElementById('fileInput');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const loadBtn = document.getElementById('loadBtn');
+        const status = document.getElementById('status');
+        const playlistEl = document.getElementById('playlist');
+        const huevitosContainer = document.getElementById('huevitosContainer'); // Nuevo contenedor
+        // ... (otros elementos DOM) ...
+        const volumeSlider = document.getElementById('volumeSlider');
+        const progressSlider = document.getElementById('progressSlider');
+        const estadoModal = document.getElementById('estadoModal');
+        const cambiarEstadoBtn = document.getElementById('cambiarEstadoBtn');
+        const recomendacion = document.getElementById('recomendacion');
+        const historialContainer = document.getElementById('historialContainer');
+
+        // =============================================
+        // INICIALIZACIÓN DE LA UI (C1 y C3)
+        // =============================================
+        function renderHuevitos() {
+            huevitosContainer.innerHTML = ''; // Limpiar el contenedor
+            frecuenciasSolfeggio.forEach(f => {
+                const huevito = document.createElement('div');
+                huevito.className = 'huevito';
+                huevito.dataset.freq = f.hz;
+                huevito.style.background = f.color;
+                
+                // Tooltip (C3)
+                huevito.innerHTML = `
+                    <div class="huevito-emoji">${f.emoji}</div>
+                    <div class="huevito-freq">${f.hz}Hz</div>
+                    <div class="huevito-state">${f.nombre}</div>
+                    <span class="tooltip-text">${f.desc}</span>
+                `;
+
+                huevito.addEventListener('click', function() {
+                    huevitosContainer.querySelectorAll('.huevito').forEach(h_ => h_.classList.remove('active', 'recomendado'));
+                    this.classList.add('active');
+                    currentFrequency = parseInt(this.dataset.freq);
+                    
+                    if (isPlaying || isPaused) {
+                        playPlayback(); 
+                    }
+                    recomendacion.classList.remove('active');
+                });
+
+                huevitosContainer.appendChild(huevito);
+            });
+            // Activar el huevito inicial
+            const initialHuevito = huevitosContainer.querySelector(`[data-freq="${currentFrequency}"]`);
+            if (initialHuevito) initialHuevito.classList.add('active');
+        }
+
+
+        // =============================================
+        // SISTEMA DE ESTADO CONSCIENTE (MÓDULO JUNGUIANO)
+        // =============================================
+        function mostrarModalEstado(contexto = 'inicial') {
+            // ... (Lógica de mostrar modal y selección de estado) ...
+            modalContext = contexto;
+            if (contexto === 'inicial') {
+                modalTitle.textContent = '¿Cómo se siente tu ecosistema interno ahora?';
+            } else if (contexto === 'final') {
+                modalTitle.textContent = '¿Cómo resonó tu ecosistema después de la sesión?';
+            }
+            estadoModal.classList.add('active');
+            document.querySelectorAll('.estado-btn').forEach(btn => btn.classList.remove('selected'));
+        }
+        
+        function cerrarModalEstado() {
+            estadoModal.classList.remove('active');
+        }
+        
+        // ... (Listeners para el modal y confirmación) ...
+        document.querySelectorAll('.estado-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.estado-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        document.getElementById('confirmarEstado').addEventListener('click', () => {
+            const selectedBtn = document.querySelector('.estado-btn.selected');
+            if (!selectedBtn) {
+                alert('Por favor selecciona un estado');
+                return;
+            }
+            
+            const estado = selectedBtn.dataset.estado;
+            
+            if (modalContext === 'inicial') {
+                estadoActual = estado;
+                estadoInicial = estado;
+                estadoActualText.textContent = `Ecosistema: ${selectedBtn.textContent.trim()}`;
+                
+                const rec = recomendaciones[estado];
+                const freqInfo = frecuenciasSolfeggio.find(f => f.hz === rec.freq);
+                recomendacionText.innerHTML = `**${freqInfo.nombre}**: ${rec.text.replace('te recomiendo', 'el sistema sugiere')} **(Toca el huevito para activar)**`;
+                recomendacion.classList.add('active');
+
+                huevitosContainer.querySelectorAll('.huevito').forEach(h => {
+                    h.classList.remove('recomendado');
+                    if (parseInt(h.dataset.freq) === rec.freq) {
+                        h.classList.add('recomendado');
+                    }
+                });
+
+                cerrarModalEstado();
+            } else if (modalContext === 'final') {
+                recomendacion.classList.remove('active');
+                
+                const tiempoFin = Date.now();
+                const duracionSegundos = Math.floor((tiempoFin - tiempoInicio) / 1000);
+                
+                const sesion = {
+                    inicio: new Date(tiempoInicio).toLocaleTimeString(),
+                    final: new Date(tiempoFin).toLocaleTimeString(),
+                    duracion: formatTime(duracionSegundos),
+                    estadoInicial: estadoInicial,
+                    estadoFinal: estado,
+                    frecuencia: frecuenciaUsada || 'N/A'
+                };
+                
+                historial.push(sesion);
+                renderHistorial();
+                
+                estadoActual = null;
+                estadoInicial = null;
+                frecuenciaUsada = null;
+                tiempoInicio = null;
+                
+                estadoActualText.textContent = `Registra tu ecosistema emocional`;
+                status.textContent = getRandomStatus('session_end');
+                
+                stopPlayback(false); // Detiene sin abrir modal de nuevo
+                
+                cerrarModalEstado();
+            }
+        });
+
+        document.getElementById('saltarEstado').addEventListener('click', () => {
+            cerrarModalEstado();
+            if (modalContext === 'final') {
+                // ... (Lógica de historial al saltar estado final) ...
+                const tiempoFin = Date.now();
+                const duracionSegundos = Math.floor((tiempoFin - tiempoInicio) / 1000);
+                
+                const sesion = {
+                    inicio: new Date(tiempoInicio).toLocaleTimeString(),
+                    final: new Date(tiempoFin).toLocaleTimeString(),
+                    duracion: formatTime(duracionSegundos),
+                    estadoInicial: estadoInicial,
+                    estadoFinal: 'SALTADO/NO_REGISTRADO',
+                    frecuencia: frecuenciaUsada || 'N/A'
+                };
+                historial.push(sesion);
+                renderHistorial();
+                
+                estadoActual = null;
+                estadoInicial = null;
+                frecuenciaUsada = null;
+                tiempoInicio = null;
+                estadoActualText.textContent = `Registra tu ecosistema emocional`;
+                status.textContent = getRandomStatus('session_end');
+                
+                stopPlayback(false);
+            }
+        });
+
+        cambiarEstadoBtn.addEventListener('click', () => {
+            mostrarModalEstado('inicial');
+        });
+
+
+        // =============================================
+        // SISTEMA DE AUDIO Y FRECUENCIA (MÓDULO TÉCNICO)
+        // =============================================
+        function initAudio() {
+            if (audioCtx === null) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioCtx.createGain();
+                masterGain.connect(audioCtx.destination);
+                masterGain.gain.setValueAtTime(volume, audioCtx.currentTime);
+            }
+        }
+        
+        function setVolume(val) {
+            volume = val / 100;
+            if (masterGain) {
+                masterGain.gain.setValueAtTime(volume, audioCtx.currentTime);
+            }
+            document.getElementById('volumeDisplay').textContent = `${val}%`;
+        }
+
+        function playPlayback() {
+            if (playlistData.length === 0) {
+                status.textContent = getRandomStatus('error');
+                return;
+            }
+            if (currentIndex === -1) currentIndex = 0;
+
+            initAudio();
+            
+            if (isPlaying && !isPaused) {
+                return;
+            }
+
+            if (isPaused) {
+                isPlaying = true;
+                isPaused = false;
+                startTime = audioCtx.currentTime - pausedAt;
+                sourceNode.start(0, pausedAt);
+                playPauseBtn.querySelector('.control-text').innerHTML = 'SOL<br>⏸️';
+                status.textContent = getRandomStatus('playing');
+                startProgressInterval();
+            } else {
+                const buffer = playlistData[currentIndex].buffer;
+                
+                if (sourceNode) {
+                    try { sourceNode.stop(); } catch(e) {} // Manejar si ya se detuvo
+                } 
+
+                sourceNode = audioCtx.createBufferSource();
+                sourceNode.buffer = buffer;
+                
+                // Simulación de la Frecuencia (conectando al Master Gain)
+                sourceNode.connect(masterGain); 
+                
+                sourceNode.onended = () => {
+                    if (isPlaying) {
+                        nextTrack();
+                    }
+                };
+                
+                isPlaying = true;
+                isPaused = false;
+                pausedAt = 0;
+                startTime = audioCtx.currentTime;
+                
+                sourceNode.start(0);
+                playPauseBtn.querySelector('.control-text').innerHTML = 'SOL<br>⏸️';
+                status.textContent = getRandomStatus('playing');
+                startProgressInterval();
+
+                // INICIO DE SESIÓN CONSCIENTE
+                if (estadoActual && tiempoInicio === null) {
+                    tiempoInicio = Date.now();
+                    frecuenciaUsada = currentFrequency;
+                    status.textContent += ` (${getRandomStatus('session_start')})`;
+                }
+            }
+            
+            updatePlaylistUI();
+        }
+
+        function pausePlayback() {
+            if (!isPlaying || isPaused) return;
+            
+            try { sourceNode.stop(); } catch(e) {}
+            isPaused = true;
+            isPlaying = false;
+            pausedAt = audioCtx.currentTime - startTime;
+            playPauseBtn.querySelector('.control-text').innerHTML = 'SOL<br>▶️';
+            status.textContent = getRandomStatus('paused');
+            stopProgressInterval();
+        }
+
+        // stopPlayback recibe un flag para evitar el modal si viene de una sesión terminada
+        function stopPlayback(triggerModal = true) {
+            if (isPlaying || isPaused) {
+                if (sourceNode) {
+                    try { sourceNode.stop(); } catch(e) {}
+                } 
+                
+                isPlaying = false;
+                isPaused = false;
+                pausedAt = 0;
+
+                playPauseBtn.querySelector('.control-text').innerHTML = 'SOL<br>▶️';
+                progressSlider.value = 0;
+                document.getElementById('timeDisplay').textContent = '0:00 / 0:00';
+                stopProgressInterval();
+                updatePlaylistUI();
+                
+                // FIN DE SESIÓN CONSCIENTE
+                if (tiempoInicio !== null && triggerModal) {
+                    mostrarModalEstado('final');
+                } else if (tiempoInicio === null) {
+                    status.textContent = getRandomStatus('stopped');
+                }
+            }
+            currentIndex = -1; // Resetear índice al detener totalmente
+        }
+        
+        function nextTrack() {
+            if (playlistData.length === 0) return;
+            currentIndex = (currentIndex + 1) % playlistData.length;
+            if (isPlaying) {
+                playPlayback();
+            } else {
+                updatePlaylistUI();
+                progressSlider.value = 0;
+                document.getElementById('timeDisplay').textContent = '0:00 / 0:00';
+            }
+        }
+        
+        function prevTrack() {
+            if (playlistData.length === 0) return;
+            currentIndex = (currentIndex - 1 + playlistData.length) % playlistData.length;
+            if (isPlaying || isPaused) {
+                playPlayback();
+            } else {
+                updatePlaylistUI();
+                progressSlider.value = 0;
+                document.getElementById('timeDisplay').textContent = '0:00 / 0:00';
+            }
+        }
+
+        // =============================================
+        // UTILIDADES Y RENDERIZADO DE UI
+        // =============================================
+        
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+        
+        function updateProgress() {
+            if (isPlaying && sourceNode.buffer) {
+                const totalDuration = sourceNode.buffer.duration;
+                const elapsed = audioCtx.currentTime - startTime;
+                
+                if (elapsed >= totalDuration) {
+                    stopProgressInterval();
+                } else {
+                    const progress = (elapsed / totalDuration) * 100;
+                    progressSlider.value = progress;
+                    document.getElementById('timeDisplay').textContent = `${formatTime(elapsed)} / ${formatTime(totalDuration)}`;
+                }
+            }
+        }
+
+        function startProgressInterval() {
+            if (progressInterval) clearInterval(progressInterval);
+            progressInterval = setInterval(updateProgress, 100);
+        }
+
+        function stopProgressInterval() {
+            if (progressInterval) clearInterval(progressInterval);
+        }
+
+        function updatePlaylistUI() {
+            const listItems = playlistEl.querySelectorAll('li');
+            listItems.forEach((li, index) => {
+                li.classList.remove('active');
+                if (index === currentIndex) {
+                    li.classList.add('active');
+                }
+            });
+        }
+        
+        function renderHistorial() {
+            historialContainer.innerHTML = '';
+            if (historial.length === 0) {
+                historialContainer.innerHTML = '<div style="text-align: center; opacity: 0.7; font-size: 12px; padding: 20px;">Las sesiones aparecerán aquí</div>';
+                return;
+            }
+            
+            historial.reverse().slice(0, 5).forEach((item, index) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'historial-item';
+                itemEl.innerHTML = `
+                    <div class="historial-item-header">
+                        <span>Sesión #${historial.length - index}</span>
+                        <span>Frecuencia: ${item.frecuencia}Hz</span>
+                    </div>
+                    <div class="historial-item-details">
+                        Duración: ${item.duracion}
+                    </div>
+                    <div class="historial-item-details">
+                        Ecosistema Inicial: ${item.estadoInicial} ➡️ Ecosistema Final: ${item.estadoFinal}
+                    </div>
+                `;
+                historialContainer.appendChild(itemEl);
+            });
+            historial.reverse();
+        }
+        
+        // =============================================
+        // EVENT LISTENERS (MÓDULO DE ORQUESTACIÓN)
+        // =============================================
+        
+        loadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+            
+            status.textContent = getRandomStatus('loading');
+            playlistData = [];
+            playlistEl.innerHTML = '<li style="opacity:0.7;text-align:center;font-style:italic;">Decodificando resonancia...</li>';
+            
+            initAudio();
+            
+            for (const file of files) {
+                const arrayBuffer = await file.arrayBuffer();
+                try {
+                    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+                    playlistData.push({ name: file.name, buffer: audioBuffer });
+                } catch (error) {
+                    console.error('Error al decodificar el archivo:', file.name, error);
+                    status.textContent = getRandomStatus('error');
+                }
+            }
+
+            playlistEl.innerHTML = '';
+            if (playlistData.length > 0) {
+                playlistData.forEach((data, index) => {
+                    const li = document.createElement('li');
+                    li.textContent = data.name;
+                    li.dataset.index = index;
+                    li.addEventListener('click', function() {
+                        currentIndex = parseInt(this.dataset.index);
+                        playPlayback();
+                    });
+                    playlistEl.appendChild(li);
+                });
+
+                currentIndex = 0;
+                status.textContent = `${playlistData.length} melodías cargadas. ${getRandomStatus('ready')}`;
+                updatePlaylistUI();
+            } else {
+                status.textContent = getRandomStatus('ready');
+                playlistEl.innerHTML = '<li style="opacity:0.7;text-align:center;font-style:italic;">Las melodías aparecerán aquí.</li>';
+            }
+        });
+        
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying && !isPaused) {
+                pausePlayback();
+            } else {
+                playPlayback();
+            }
+        });
+
+        stopBtn.addEventListener('click', () => stopPlayback(true)); // Siempre pregunta al detener manualmente
+        prevBtn.addEventListener('click', prevTrack);
+        nextBtn.addEventListener('click', nextTrack);
+        
+        volumeSlider.addEventListener('input', (e) => {
+            setVolume(e.target.value);
+        });
+        
+        progressSlider.addEventListener('input', (e) => {
+            if (isPlaying || isPaused) {
+                const totalDuration = sourceNode.buffer.duration;
+                const newTime = (e.target.value / 100) * totalDuration;
+                
+                if (sourceNode) {
+                    try { sourceNode.stop(); } catch(e) {}
+                }
+                
+                isPlaying = true;
+                isPaused = false;
+                pausedAt = newTime;
+                
+                const buffer = playlistData[currentIndex].buffer;
+                sourceNode = audioCtx.createBufferSource();
+                sourceNode.buffer = buffer;
+                sourceNode.connect(masterGain); 
+                
+                sourceNode.onended = () => { if (isPlaying) nextTrack(); };
+                
+                startTime = audioCtx.currentTime - newTime;
+                sourceNode.start(0, newTime);
+                
+                playPauseBtn.querySelector('.control-text').innerHTML = 'SOL<br>⏸️';
+                startProgressInterval();
+            }
+        });
+
+        // =============================================
+        // INICIALIZACIÓN
+        // =============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setVolume(volumeSlider.value);
+            renderHuevitos(); // Renderizar las nuevas frecuencias
+            mostrarModalEstado('inicial');
+            renderHistorial();
+        });
+    </script>
+</body>
+</html>  
